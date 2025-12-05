@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Iris Species Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            padding: 50px 0;
+        }
+        .container {
+            display: flex;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 800px;
+        }
+        .left {
+            flex: 1;
+            background-image: url('/static/myphoto.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .right {
+            flex: 1;
+            padding: 30px;
+        }
+        input, select {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background: #45a049; }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            color: #fff;
+        }
+        .setosa { background-color: #4CAF50; }
+        .versicolor { background-color: #FF9800; }
+        .virginica { background-color: #F44336; }
+        table {
+            margin-top: 20px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left"></div>
+        <div class="right">
+            <h2>Iris Species Prediction</h2>
+            <form action="/predict" method="post">
+                <input type="number" step="0.01" name="sepal_length" placeholder="Sepal Length" required><br>
+                <input type="number" step="0.01" name="sepal_width" placeholder="Sepal Width" required><br>
+                <input type="number" step="0.01" name="petal_length" placeholder="Petal Length" required><br>
+                <input type="number" step="0.01" name="petal_width" placeholder="Petal Width" required><br>
+                <select name="model" required>
+                    <option value="KNN">KNN</option>
+                    <option value="NB">Naive Bayes</option>
+                </select><br><br>
+                <button type="submit">Predict</button>
+            </form>
+
+            {% if result %}
+                <div class="result
+                    {% if 'Setosa' in result %}setosa{% elif 'Versicolor' in result %}versicolor{% elif 'Virginica' in result %}virginica{% endif %}">
+                    {{ result }}
+                </div>
+            {% endif %}
+
+            <table>
+                <tr>
+                    <th>Model</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1-Score</th>
+                </tr>
+                <tr>
+                    <td>KNN</td>
+                    <td>{{ knn_metrics.accuracy }}</td>
+                    <td>{{ knn_metrics.precision }}</td>
+                    <td>{{ knn_metrics.recall }}</td>
+                    <td>{{ knn_metrics.f1 }}</td>
+                </tr>
+                <tr>
+                    <td>Naive Bayes</td>
+                    <td>{{ nb_metrics.accuracy }}</td>
+                    <td>{{ nb_metrics.precision }}</td>
+                    <td>{{ nb_metrics.recall }}</td>
+                    <td>{{ nb_metrics.f1 }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
